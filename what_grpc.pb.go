@@ -103,3 +103,125 @@ var Hello_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "what.proto",
 }
+
+// OnpaypalClient is the client API for Onpaypal service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type OnpaypalClient interface {
+	CreatePayment(ctx context.Context, in *CreatePaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
+	ReadPayment(ctx context.Context, in *PaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
+}
+
+type onpaypalClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewOnpaypalClient(cc grpc.ClientConnInterface) OnpaypalClient {
+	return &onpaypalClient{cc}
+}
+
+func (c *onpaypalClient) CreatePayment(ctx context.Context, in *CreatePaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error) {
+	out := new(PaymentResponse)
+	err := c.cc.Invoke(ctx, "/ecommerce.Onpaypal/CreatePayment", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *onpaypalClient) ReadPayment(ctx context.Context, in *PaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error) {
+	out := new(PaymentResponse)
+	err := c.cc.Invoke(ctx, "/ecommerce.Onpaypal/ReadPayment", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// OnpaypalServer is the server API for Onpaypal service.
+// All implementations must embed UnimplementedOnpaypalServer
+// for forward compatibility
+type OnpaypalServer interface {
+	CreatePayment(context.Context, *CreatePaymentRequest) (*PaymentResponse, error)
+	ReadPayment(context.Context, *PaymentRequest) (*PaymentResponse, error)
+	mustEmbedUnimplementedOnpaypalServer()
+}
+
+// UnimplementedOnpaypalServer must be embedded to have forward compatible implementations.
+type UnimplementedOnpaypalServer struct {
+}
+
+func (UnimplementedOnpaypalServer) CreatePayment(context.Context, *CreatePaymentRequest) (*PaymentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreatePayment not implemented")
+}
+func (UnimplementedOnpaypalServer) ReadPayment(context.Context, *PaymentRequest) (*PaymentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReadPayment not implemented")
+}
+func (UnimplementedOnpaypalServer) mustEmbedUnimplementedOnpaypalServer() {}
+
+// UnsafeOnpaypalServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to OnpaypalServer will
+// result in compilation errors.
+type UnsafeOnpaypalServer interface {
+	mustEmbedUnimplementedOnpaypalServer()
+}
+
+func RegisterOnpaypalServer(s grpc.ServiceRegistrar, srv OnpaypalServer) {
+	s.RegisterService(&Onpaypal_ServiceDesc, srv)
+}
+
+func _Onpaypal_CreatePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreatePaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OnpaypalServer).CreatePayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/ecommerce.Onpaypal/CreatePayment",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OnpaypalServer).CreatePayment(ctx, req.(*CreatePaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Onpaypal_ReadPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OnpaypalServer).ReadPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/ecommerce.Onpaypal/ReadPayment",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OnpaypalServer).ReadPayment(ctx, req.(*PaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// Onpaypal_ServiceDesc is the grpc.ServiceDesc for Onpaypal service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Onpaypal_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "ecommerce.Onpaypal",
+	HandlerType: (*OnpaypalServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "CreatePayment",
+			Handler:    _Onpaypal_CreatePayment_Handler,
+		},
+		{
+			MethodName: "ReadPayment",
+			Handler:    _Onpaypal_ReadPayment_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "what.proto",
+}

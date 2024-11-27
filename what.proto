@@ -9,3 +9,8 @@ import "matter.proto";
 service Hello {
     rpc Ping(Msg) returns (Nothing);
 }
+
+service Onpaypal {
+    rpc CreatePayment(CreatePaymentRequest) returns (PaymentResponse);
+    rpc ReadPayment(PaymentRequest) returns (PaymentResponse);
+}

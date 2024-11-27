@@ -36,3 +36,87 @@ message Context {
 
     // when
 }
+
+message Address {
+    string address1 = 2;
+    string address2 = 3;
+    string city = 4;
+    string country = 5;
+    string country_code = 6;
+    string province = 7;
+    string province_code = 8;
+    string postal_code = 9;
+    string zip = 10;
+    string apartment = 11;
+    string longitude = 12;
+    string latitude = 13;
+    string company = 14;
+    string gender = 15;
+    string phone = 16;
+    string fullname = 17;
+    string email = 18;
+    string first_name = 19;
+    string last_name = 20;
+}
+
+message KV {
+    string key = 2;
+    string value = 3;
+    repeated string values = 4;
+}
+
+message OrderLine {
+    int64 quantity = 2;
+    string product_id = 3;
+    string product_title = 4;
+    string product_variant_id = 5;
+    string sku = 6;
+    float default_price = 7;
+    string image_id = 8;
+    string image_url = 9;
+    string discount_code = 10;
+    float discount_amount = 11;
+    string note = 12;
+    repeated KV properties = 13;
+}
+
+message PaypalGateway {
+    string partner = 2;
+    string vendor = 3;
+    string user = 4;
+    string password = 5;
+    string shipping_preference = 6;
+    string client_id = 7;
+    string secret_key = 8;
+    string ref_link = 9;
+    int64 identified = 10;
+    string status = 11;
+    string ref_status = 12;
+    string ref_id = 13;
+    string account_name = 14;
+    int64 id = 15;
+}
+
+message CreatePaymentRequest {
+    PaypalGateway gateway = 2;
+    string domain = 3;
+    string brand_name = 4;
+    string currency = 5;
+    string order_id = 6;
+    Address shipping = 7;
+    repeated OrderLine order_lines = 8;
+    float shipping_fee = 9;
+    float discount_value = 10;
+}
+
+message PaymentResponse {
+    string tnxid = 2;
+    string status = 3;
+    string provider_status = 4;
+    Address shipping = 5;
+}
+
+message PaymentRequest {
+    PaypalGateway gateway = 2;
+    string tnxid = 3;
+}
