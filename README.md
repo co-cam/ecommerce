@@ -8,7 +8,7 @@ $ protoc --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt
 
 ## Import
 ```console
-$ export GOPRIVATE=github.com/mbnum/trade,$GOPRIVATE
+$ export GOPRIVATE=gitlab.com/co-cam/ecommerce,$GOPRIVATE
 ```
 
 #### **`~/.gitconfig`**
