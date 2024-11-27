@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option go_package = "gitlab.com/co-cam/ecommerce";
+
+package ecommerce;
+
+import "matter.proto";
+
+service Hello {
+    rpc Ping(Msg) returns (Nothing);
+}

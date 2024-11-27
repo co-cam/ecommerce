@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option go_package = "gitlab.com/co-cam/ecommerce";
+
+package ecommerce;
+
+enum OrderStatus {
+    open = 0;
+    canceled = 1;
+    done = 2;
+    unconfirmed = 3;
+}
+
+enum Status {
+    pending = 0;
+    failure = 1;
+    success = 2;
+}
+
+enum E {
+    account_not_found = 0;
+}

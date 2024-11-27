@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+option go_package = "gitlab.com/co-cam/ecommerce";
+
+package ecommerce;
+
+message Msg {
+    string text = 2;
+}
+
+message Nothing {
+}
+
+message Error {
+    int32 class = 2;
+    string stack = 3;
+    string message = 5; // code
+    string prob = 6; // json
+}
+
+// TODO loyalty customer
+// TODO referral
+// service context
+message Context {
+    string id = 1;
+    string id_mask = 2;
+    string account_id = 3; // root
+    repeated string fields = 4;
+
+    // who
+    // Account account = 20; // root or member
+
+    // where
+    // WebBrowser web_browser = 40;
+    // HttpApi http_api = 41;
+
+    // when
+}
