@@ -13,6 +13,6 @@ $ export GOPRIVATE=gitlab.com/co-cam/ecommerce,$GOPRIVATE
 
 #### **`~/.gitconfig`**
 ```
-[url "ssh://git@github.com/"]
-	insteadOf = https://github.com/
+[url "ssh://git@gitlab.com/"]
+	insteadOf = https://gitlab.com/
 ```
