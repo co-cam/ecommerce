@@ -97,6 +97,20 @@ message PaypalGateway {
     int64 id = 15;
 }
 
+message CreditCard {
+    string card_number = 2;
+    string first_name = 3;
+    string last_name = 4;
+    string expiration_date = 5;
+    string cvv = 6;
+}
+
+message MakePaymentRequest {
+    float amount = 2;
+    PaypalGateway gateway = 3;
+    CreditCard credit_card = 4;
+}
+
 message CreatePaymentRequest {
     PaypalGateway gateway = 2;
     string domain = 3;

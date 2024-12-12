@@ -108,6 +108,7 @@ var Hello_ServiceDesc = grpc.ServiceDesc{
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type OnpaypalClient interface {
+	MakePayment(ctx context.Context, in *MakePaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
 	CreatePayment(ctx context.Context, in *CreatePaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
 	ReadPayment(ctx context.Context, in *PaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
 }
@@ -118,6 +119,15 @@ type onpaypalClient struct {
 
 func NewOnpaypalClient(cc grpc.ClientConnInterface) OnpaypalClient {
 	return &onpaypalClient{cc}
+}
+
+func (c *onpaypalClient) MakePayment(ctx context.Context, in *MakePaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error) {
+	out := new(PaymentResponse)
+	err := c.cc.Invoke(ctx, "/ecommerce.Onpaypal/MakePayment", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *onpaypalClient) CreatePayment(ctx context.Context, in *CreatePaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error) {
@@ -142,6 +152,7 @@ func (c *onpaypalClient) ReadPayment(ctx context.Context, in *PaymentRequest, op
 // All implementations must embed UnimplementedOnpaypalServer
 // for forward compatibility
 type OnpaypalServer interface {
+	MakePayment(context.Context, *MakePaymentRequest) (*PaymentResponse, error)
 	CreatePayment(context.Context, *CreatePaymentRequest) (*PaymentResponse, error)
 	ReadPayment(context.Context, *PaymentRequest) (*PaymentResponse, error)
 	mustEmbedUnimplementedOnpaypalServer()
@@ -151,6 +162,9 @@ type OnpaypalServer interface {
 type UnimplementedOnpaypalServer struct {
 }
 
+func (UnimplementedOnpaypalServer) MakePayment(context.Context, *MakePaymentRequest) (*PaymentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MakePayment not implemented")
+}
 func (UnimplementedOnpaypalServer) CreatePayment(context.Context, *CreatePaymentRequest) (*PaymentResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreatePayment not implemented")
 }
@@ -168,6 +182,24 @@ type UnsafeOnpaypalServer interface {
 
 func RegisterOnpaypalServer(s grpc.ServiceRegistrar, srv OnpaypalServer) {
 	s.RegisterService(&Onpaypal_ServiceDesc, srv)
+}
+
+func _Onpaypal_MakePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MakePaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OnpaypalServer).MakePayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/ecommerce.Onpaypal/MakePayment",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OnpaypalServer).MakePayment(ctx, req.(*MakePaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _Onpaypal_CreatePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -213,6 +245,10 @@ var Onpaypal_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "ecommerce.Onpaypal",
 	HandlerType: (*OnpaypalServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "MakePayment",
+			Handler:    _Onpaypal_MakePayment_Handler,
+		},
 		{
 			MethodName: "CreatePayment",
 			Handler:    _Onpaypal_CreatePayment_Handler,

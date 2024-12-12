@@ -11,6 +11,7 @@ service Hello {
 }
 
 service Onpaypal {
+    rpc MakePayment(MakePaymentRequest) returns (PaymentResponse);
     rpc CreatePayment(CreatePaymentRequest) returns (PaymentResponse);
     rpc ReadPayment(PaymentRequest) returns (PaymentResponse);
 }
