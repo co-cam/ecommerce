@@ -121,6 +121,7 @@ message CreatePaymentRequest {
     repeated OrderLine order_lines = 8;
     float shipping_fee = 9;
     float discount_value = 10;
+    string shipping_preference = 11;
 }
 
 message PaymentResponse {
