@@ -88,6 +88,7 @@ message PaypalGateway {
     string shipping_preference = 6;
     string client_id = 7;
     string secret_key = 8;
+    string partner_client_id = 16;
     string ref_link = 9;
     int64 identified = 10;
     string status = 11;
