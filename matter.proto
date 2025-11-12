@@ -11,6 +11,12 @@ message Msg {
 message Nothing {
 }
 
+message ID {
+    string id = 2;
+    int64 index = 3;
+    int64 merchant_id = 4;
+}
+
 message Error {
     int32 class = 2;
     string stack = 3;

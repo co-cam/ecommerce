@@ -15,3 +15,7 @@ service Onpaypal {
     rpc CreatePayment(CreatePaymentRequest) returns (PaymentResponse);
     rpc ReadPayment(PaymentRequest) returns (PaymentResponse);
 }
+
+service Counter {
+    rpc NewOrderIDIndex(ID) returns (ID);
+}
